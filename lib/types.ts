@@ -21,4 +21,5 @@ export type TailorResult = {
   skills: string[];
   experience: ExperienceEntry[];
   education: EducationEntry[];
+  certifications: string[];
 };

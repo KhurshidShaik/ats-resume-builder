@@ -27,11 +27,15 @@ function useReducedMotion() {
   return reduced;
 }
 
+function round(value: number) {
+  return Math.round(value * 1000) / 1000;
+}
+
 function polarToCartesian(angleDeg: number, radius: number) {
   const angleRad = (angleDeg * Math.PI) / 180;
   return {
-    x: 60 + radius * Math.cos(angleRad),
-    y: 60 + radius * Math.sin(angleRad),
+    x: round(60 + radius * Math.cos(angleRad)),
+    y: round(60 + radius * Math.sin(angleRad)),
   };
 }
 

@@ -168,6 +168,24 @@ export default function ResultsPanel({ status, result, error }: ResultsPanelProp
               ))}
             </section>
           )}
+
+          {result.certifications.length > 0 && (
+            <section>
+              <h3 className="mb-2 font-mono text-xs uppercase tracking-widest2 text-slate">
+                certifications
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {result.certifications.map((cert) => (
+                  <span
+                    key={cert}
+                    className="rounded-sm bg-ink/5 px-2 py-1 font-mono text-xs text-ink"
+                  >
+                    {cert}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       )}
     </div>

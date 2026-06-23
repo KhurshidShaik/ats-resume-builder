@@ -54,11 +54,15 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   roleTitle: {
+    width: "76%",
+    paddingRight: 8,
     fontFamily: "Helvetica-Bold",
     fontSize: 10,
   },
   roleDates: {
+    width: "24%",
     fontSize: 9,
+    textAlign: "right",
   },
   bullet: {
     fontSize: 10,
@@ -70,6 +74,11 @@ const styles = StyleSheet.create({
     marginBottom: 1,
   },
   eduText: {
+    width: "76%",
+    paddingRight: 8,
+    fontSize: 10,
+  },
+  certificationsLine: {
     fontSize: 10,
   },
 });
@@ -94,6 +103,7 @@ export default function ResumeDocument({ result }: ResumeDocumentProps) {
     school: sanitize(edu.school),
     dates: sanitize(edu.dates),
   }));
+  const certifications = sanitizeList(result.certifications);
 
   return (
     <Document>
@@ -149,6 +159,13 @@ export default function ResumeDocument({ result }: ResumeDocumentProps) {
                 <Text style={styles.roleDates}>{edu.dates}</Text>
               </View>
             ))}
+          </View>
+        )}
+
+        {certifications.length > 0 && (
+          <View>
+            <Text style={styles.sectionHeader}>Certifications</Text>
+            <Text style={styles.certificationsLine}>{certifications.join("  |  ")}</Text>
           </View>
         )}
       </Page>

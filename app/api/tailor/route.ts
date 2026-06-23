@@ -20,12 +20,13 @@ Return ONLY valid JSON. No markdown formatting, no code fences, no preamble or e
 
 {
   "name": string (candidate's full name as it appears in the resume; empty string if not present),
-  "contact": string (a single line of contact details actually present in the resume, e.g. "email · phone · location"; omit any piece not found; empty string if none found),
+  "contact": string (contact details actually present in the resume, joined with " | " between each piece, e.g. "email@example.com | (555) 123-4567 | linkedin.com/in/handle"; only include a piece if a real value is present — never include a bare label like "LinkedIn" or "GitHub" without its actual URL/handle; empty string if nothing usable is found),
   "matchScore": number (0-100, your honest estimate of fit),
   "summary": string (max 2 lines),
   "skills": string[],
   "experience": [{ "title": string, "company": string, "dates": string, "bullets": string[] }],
-  "education": [{ "degree": string, "school": string, "dates": string }]
+  "education": [{ "degree": string, "school": string, "dates": string }],
+  "certifications": string[] (certifications listed in the resume, verbatim; empty array if none)
 }`;
 
 type TailorRequestBody = {
@@ -95,6 +96,10 @@ function validateTailorResult(data: unknown): { ok: true; value: TailorResult } 
     if (typeof e.degree !== "string" || typeof e.school !== "string" || typeof e.dates !== "string") {
       return { ok: false, error: "Each education entry requires degree, school, and dates strings." };
     }
+  }
+
+  if (!Array.isArray(obj.certifications) || obj.certifications.some((c) => typeof c !== "string")) {
+    return { ok: false, error: "certifications must be an array of strings." };
   }
 
   return { ok: true, value: obj as unknown as TailorResult };
